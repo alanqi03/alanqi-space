@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alan Qi</title>
+  <meta name="description" content="Personal site of Alan Qi." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script>
+    // Apply theme before paint to avoid flash
+    (function () {
+      try {
+        var t = localStorage.getItem("theme");
+        if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <button class="theme-toggle" aria-label="Toggle dark mode"></button>
+
+  <!-- ==================== SIDEBAR NAV ==================== -->
+  <aside class="sidebar">
+    <a class="brand" href="index.html">Alan Qi</a>
+    <nav>
+      <ul>
+        <li><a href="index.html" class="active">intro</a></li>
+        <li><a href="projects.html">projects</a></li>
+        <li><a href="blog.html">blog</a></li>
+      </ul>
+    </nav>
+    <div class="sidebar-footer">
+      <a href="https://www.linkedin.com/in/alanqi" target="_blank" rel="noopener">linkedin</a>
+      <a href="https://instagram.com/alanqi03" target="_blank" rel="noopener">instagram</a>
+      <a href="https://x.com/alanthology" target="_blank" rel="noopener">X</a>
+      <p class="colophon">Created with Tea &copy; 2026</p>
+    </div>
+  </aside>
+
+  <!-- ==================== MAIN (centered intro) ==================== -->
+  <main class="intro">
+    <div class="intro-inner">
+      <img class="avatar" src="assets/alan2.jpg" alt="Photo of Alan Qi" />
+
+      <h1>Hi, I'm Alan</h1>
+      <p class="tagline">
+        <span class="label">Currently:</span> Software Engineer @ Amazon
+      </p>
+      <p class="tagline">
+        <span class="label">Previously:</span> CS @ UC Berkeley
+      </p>
+
+      <section class="block">
+        <h2>thoughts</h2>
+        <ul>
+          <li>a mosquito bullied me last night</li>
+          <li>france played bad today</li>
+          <li>AI is cool</li>
+        </ul>
+      </section>
+
+      <section class="block">
+        <h2>interests</h2>
+        <ul>
+          <li>gym, running, tennis, pickleball</li>
+          <li>imax 70mm, beef s2, tft</li>
+          <li>flying across the pacific, coconut mango boom, khao tiew pad thai</li>
+        </ul>
+      </section>
+
+      <section class="block">
+        <h2>principles</h2>
+        <ul>
+          <li>always be curious</li>
+          <li>enjoy life because you only live once</li>
+          <li>try your best</li>
+        </ul>
+      </section>
+
+    </div>
+  </main>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
