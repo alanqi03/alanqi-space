@@ -35,23 +35,16 @@ export const principles = [
   "Try your best",
 ] as const;
 
-export const projects: CardItem[] = [
-  {
-    title: "Project one",
-    meta: "2026 · role or tech stack",
-    description: "One or two sentences on what it is and why it matters.",
-  },
-  {
-    title: "Project two",
-    meta: "2025 · role or tech stack",
-    description: "One or two sentences on what it is and why it matters.",
-  },
-  {
-    title: "Project three",
-    meta: "2024 · role or tech stack",
-    description: "One or two sentences on what it is and why it matters.",
-  },
-];
+export const guandan = {
+  title: "Guandan",
+  year: 2026,
+  image: "/assets/guandan.jpg",
+  description: "Play Guandan (掼蛋), a Chinese card game for four, in your browser. Team up with a bot to take on two rivals.",
+  url: "https://guandan.alanqi03.workers.dev/",
+  overview: "/projects/guandan.html",
+};
+
+export const projects = [guandan];
 
 export const posts: CardItem[] = [
   {

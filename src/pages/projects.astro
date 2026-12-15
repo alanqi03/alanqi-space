@@ -1,6 +1,5 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import Card from "../components/Card.astro";
 import { projects } from "../data/site";
 ---
 
@@ -12,6 +11,69 @@ import { projects } from "../data/site";
 >
   <div class="page-inner">
     <h1>Projects</h1>
-    {projects.map((project) => <Card {...project} />)}
+    {projects.map((project) => (
+      <article class="card project">
+        <div class="art" aria-hidden="true">
+          <img src={project.image} alt="" />
+        </div>
+        <h2>
+          <a class="launch" href={project.url} target="_blank" rel="noopener noreferrer">
+            {project.title} <span aria-hidden="true">↗</span>
+          </a>
+        </h2>
+        <p class="meta">{project.year}</p>
+        <p class="summary">{project.description}</p>
+        <a class="overview" href={project.overview} aria-label={`How it works: ${project.title}`}>
+          How it works <span aria-hidden="true">→</span>
+        </a>
+      </article>
+    ))}
   </div>
 </BaseLayout>
+
+<style>
+  .project {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    margin-top: 2rem;
+    border-radius: 1rem;
+    padding: 2rem 42% 2rem 1.75rem;
+    background: linear-gradient(105deg, #102d27, #205649);
+    color: #e2ede6;
+  }
+  .project h2, .launch:hover { color: #fffaf0; }
+  .project .meta { color: #c1d8cb; width: auto; }
+  .art {
+    position: absolute;
+    z-index: -1;
+    right: 0;
+    top: 50%;
+    width: 42%;
+    aspect-ratio: 1.48;
+    transform: translateY(-50%);
+    overflow: hidden;
+    mask-image: radial-gradient(ellipse closest-side, black 82%, transparent),
+      linear-gradient(black 90%, transparent 93%);
+    mask-composite: intersect;
+  }
+  .art img {
+    position: absolute;
+    width: 475%;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -31.25%);
+  }
+  .summary { width: 100%; }
+  .overview { margin-top: .75rem; font-size: .9rem; color: #ffdb93; }
+  .overview::after { content: ""; position: absolute; inset: 0; }
+  /* Keep the game link above the full-row overview link. */
+  .launch { position: relative; z-index: 1; display: inline-block; }
+  .launch span { font: 1rem system-ui; vertical-align: middle; color: #ffdb93; }
+  .project a:hover { text-decoration: underline; text-underline-offset: .2em; }
+  .project a:focus-visible { outline-color: #ffdb93; }
+  @media (max-width: 37rem) {
+    .project { padding: 9.5rem 1.4rem 1.5rem; }
+    .art { top: 5rem; right: 50%; width: 13rem; transform: translate(50%, -50%); }
+  }
+</style>

@@ -1,0 +1,163 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { guandan } from "../../data/site";
+---
+
+<BaseLayout
+  title="How Guandan works · Alan Qi"
+  description="How Guandan runs a four-player card game in your browser, keeps bots from seeing your hand, and replays a match."
+  active="projects"
+  mainClass="page"
+>
+  <article>
+    <a href="/projects.html">← All projects</a>
+    <h1>How Guandan works</h1>
+    <p class="lead">
+      Guandan (掼蛋) is a four-player Chinese card game played in teams of two.
+      In this version, one bot is your partner and two are your opponents.
+      Your browser runs all four seats.
+    </p>
+    <a class="play" href={guandan.url} target="_blank" rel="noopener noreferrer">Play Guandan ↗</a>
+
+    <section>
+      <h2>System design</h2>
+      <p>
+        Cloudflare delivers the game files when you open the page. After that,
+        the table and the game logic run in separate parts of your browser.
+        That keeps the cards moving smoothly while a bot weighs its options.
+      </p>
+      <figure>
+        <svg viewBox="0 0 400 432" width="100%" role="img" aria-labelledby="system-title system-desc"
+          xmlns="http://www.w3.org/2000/svg" fill="currentColor" text-anchor="middle"
+          font-family="system-ui, sans-serif" font-size="15">
+          <title id="system-title">Guandan system diagram</title>
+          <desc id="system-desc">
+            Cloudflare sends the game files to your browser. The card table sends moves to
+            a Web Worker and receives your updated view. Inside the worker, the rules engine
+            lists legal moves and the bots choose among them.
+          </desc>
+          <defs>
+            <marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M0 0 8 4 0 8Z" fill="var(--accent, #54816c)" />
+            </marker>
+          </defs>
+          <text x="200" y="21" font-weight="600">Cloudflare</text>
+          <text x="253" y="47" font-size="13">Game files</text>
+          <rect x="2" y="66" width="396" height="364" rx="14" fill="currentColor" fill-opacity=".035" stroke="currentColor" stroke-opacity=".3"/>
+          <text x="200" y="92" font-size="13" letter-spacing="1.5">YOUR BROWSER</text>
+          <g fill="var(--paper, transparent)" stroke="currentColor" stroke-opacity=".4">
+            <rect x="18" y="106" width="364" height="78" rx="8"/>
+            <rect x="18" y="254" width="364" height="159" rx="10" stroke-dasharray="5 4"/>
+            <rect x="30" y="303" width="146" height="94" rx="7"/>
+            <rect x="224" y="303" width="146" height="94" rx="7"/>
+          </g>
+          <g stroke="var(--accent, #54816c)" stroke-width="2" marker-end="url(#tip)">
+            <path d="M200 30V64"/>
+            <path d="M93 185V251"/>
+            <path d="M307 253V187"/>
+            <path d="M179 350H221" marker-start="url(#tip)"/>
+          </g>
+          <g font-weight="600" font-size="17">
+            <text x="200" y="130">Card table</text>
+            <text x="200" y="284">Web Worker</text>
+            <text x="103" y="331">Rules engine</text>
+            <text x="297" y="331">Three bots</text>
+          </g>
+          <text x="200" y="152">React draws the cards.</text>
+          <text x="200" y="171">Zustand tracks your selections.</text>
+          <g font-size="14">
+            <rect x="40" y="205" width="106" height="26" rx="6" fill="var(--paper, #888)"/>
+            <rect x="233" y="205" width="148" height="26" rx="6" fill="var(--paper, #888)"/>
+            <text x="93" y="223">Your move</text>
+            <text x="307" y="223">Updated view</text>
+          </g>
+          <text x="103" y="357">Checks plays</text>
+          <text x="103" y="377">and keeps score</text>
+          <text x="297" y="357">Choose from</text>
+          <text x="297" y="377">legal moves</text>
+        </svg>
+        <figcaption>Each turn stays inside the browser. No game server or database is needed.</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2>One turn, step by step</h2>
+      <ol>
+        <li><strong>You select a pair.</strong> You can rearrange or highlight cards
+          without changing the match. Only when you press Play does the table
+          send your choice to the Web Worker.</li>
+        <li><strong>The engine checks the play.</strong> Say the last player put down
+          two sixes. The engine checks that it’s your turn, that you hold both
+          cards, and that your pair outranks theirs under this hand’s rules.</li>
+        <li><strong>The table updates.</strong> If the play is legal, the engine removes
+          the cards from your hand and advances the turn. The worker sends back
+          what changed for the animation and what you can see now.</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>How does a bot decide?</h2>
+      <p>
+        The engine knows all four hands. Each bot sees only its own cards,
+        public information, and the moves it can legally make. It uses rules
+        of thumb to compare those moves. For example, a bot might pass even
+        when it can beat a pair because its partner is already winning.
+      </p>
+      <p>
+        Difficulty changes which strategies the bots use and how often they
+        pick a random legal move. Even on hard, they can’t peek at your hand.
+      </p>
+    </section>
+
+    <section>
+      <h2>Replaying a tricky hand</h2>
+      <p>
+        A separate simulator lets four bots play matches without drawing the
+        table. It tracks wins, failures, and how long decisions take. If a game
+        fails, the simulator saves the settings, the moves, and a number called
+        a <strong>seed</strong> that recreates the original shuffle.
+      </p>
+      <p>
+        Feed those three things back into the same rules engine and it can
+        deal the exact same hands and retrace every turn. That makes a rare bug
+        much easier to reproduce.
+      </p>
+    </section>
+
+    <section>
+      <h2>Tech stack</h2>
+      <dl>
+        <dt>React &amp; Motion</dt><dd>Draw the table and animate cards as they move.</dd>
+        <dt>Zustand</dt><dd>Keeps track of the latest table view, selected cards, and hand order.</dd>
+        <dt>TypeScript</dt><dd>Defines the cards, moves, and rules shared by the game and simulator.</dd>
+        <dt>Web Worker</dt><dd>Runs the match and bot decisions in the background.</dd>
+        <dt>Vitest</dt><dd>Tests the rules, bot choices, and player controls.</dd>
+        <dt>Vite &amp; Cloudflare</dt><dd>Vite packages the game into files that Cloudflare serves to players.</dd>
+      </dl>
+    </section>
+  </article>
+</BaseLayout>
+
+<style>
+  a { color: var(--accent); font-size: .9rem; }
+  a:hover { text-decoration: underline; }
+  h1 { margin-top: 1rem; font-size: clamp(2.1rem, 6vw, 2.8rem); }
+  .lead { font-size: 1.1rem; }
+  .play { display: inline-block; margin-top: .75rem; font-weight: 600; }
+  section { margin-top: 2.5rem; }
+  h2 { margin-bottom: .75rem; }
+  p + p, li + li { margin-top: .85rem; }
+  ol { padding-left: 1.35rem; }
+  li::marker { font-weight: 600; font-size: 1rem; }
+  figure { margin: 1.25rem 0 0; text-align: center; font-size: .9rem; }
+  figure svg { display: block; max-width: 30rem; margin-inline: auto; }
+  figcaption { font-size: .83rem; color: var(--muted); margin-top: .7rem; }
+  dl { display: grid; grid-template-columns: 32% 1fr; font-size: .95rem; }
+  dt, dd { border-top: 1px solid var(--rule); padding-block: .8rem; margin: 0; }
+  dt { color: var(--ink); font-weight: 600; }
+  @media (max-width: 34rem) {
+    dl { display: block; }
+    dt { padding-bottom: .15rem; }
+    dd { padding-top: 0; border: 0; }
+  }
+</style>
