@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <title>Evergreen tree</title>
+  <style>
+    path { fill: #31634e }
+    @media (prefers-color-scheme: dark) { path { fill: #a5cdb6 } }
+  </style>
+  <path d="M16 2 8 13h4L6 19h5l-7 6h10v5h4v-5h10l-7-6h5l-6-6h4Z"/>
+</svg>

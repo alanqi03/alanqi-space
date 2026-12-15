@@ -1,0 +1,19 @@
+---
+import type { CardItem } from "../data/site";
+
+interface Props extends CardItem {}
+
+const { title, meta, description, href } = Astro.props;
+const Element = href ? "a" : "article";
+---
+
+<Element
+  class="card"
+  href={href}
+  target={href?.startsWith("http") ? "_blank" : undefined}
+  rel={href?.startsWith("http") ? "noopener noreferrer" : undefined}
+>
+  <h2>{title}</h2>
+  <p class="meta">{meta}</p>
+  <p>{description}</p>
+</Element>

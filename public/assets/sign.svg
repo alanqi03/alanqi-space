@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 40 40">
+  <title>East-pointing street sign</title>
+  <style>
+    svg { color: #31634e }
+    @media (prefers-color-scheme: dark) { svg { color: #a5cdb6 } }
+  </style>
+  <path fill="currentColor" fill-rule="evenodd" d="
+    M12 5V3a2 2 0 0 1 4 0v2h9l10 10-10 10h-9v10h-4V25H3a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z
+    M3.5 7.5H24l7.5 7.5-7.5 7.5H3.5Z
+    M5 9H23.4l6 6-6 6H5Z
+    M10 15a1.4 1.4 0 1 0-2.8 0 1.4 1.4 0 1 0 2.8 0Z"/>
+</svg>

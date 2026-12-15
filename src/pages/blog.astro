@@ -1,0 +1,17 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Card from "../components/Card.astro";
+import { posts } from "../data/site";
+---
+
+<BaseLayout
+  title="Blog · Alan Qi"
+  description="Writing and notes from Alan Qi."
+  active="blog"
+  mainClass="page"
+>
+  <div class="page-inner">
+    <h1>Blog</h1>
+    {posts.map((post) => <Card {...post} />)}
+  </div>
+</BaseLayout>

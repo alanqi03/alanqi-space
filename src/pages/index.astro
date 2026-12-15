@@ -1,0 +1,46 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { interests, principles } from "../data/site";
+
+const sections = [
+  { title: "Interests", items: interests },
+  { title: "Principles", items: principles },
+] as const;
+---
+
+<BaseLayout
+  title="Alan Qi"
+  description="Personal site of Alan Qi, software engineer and UC Berkeley alumnus."
+  active="intro"
+  mainClass="intro"
+  canonicalPath="/"
+>
+  <div class="intro-inner">
+    <img
+      class="avatar"
+      src="/assets/alan2.jpg"
+      alt="Alan Qi"
+      width="128"
+      height="128"
+      loading="eager"
+      decoding="async"
+    />
+
+    <h1>Hi, I'm <em>Alan Qi.</em></h1>
+    <p class="tagline">
+      I'm a software engineer at <strong>Amazon</strong>. Previously, I studied
+      computer science at <strong>UC Berkeley</strong>.
+    </p>
+
+    {
+      sections.map((section) => (
+        <section class="block">
+          <h2>{section.title}</h2>
+          <ul>
+            {section.items.map((item) => <li>{item}</li>)}
+          </ul>
+        </section>
+      ))
+    }
+  </div>
+</BaseLayout>

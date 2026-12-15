@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <title>East arrow</title>
+  <style>
+    svg { color: #31634e }
+    @media (prefers-color-scheme: dark) { svg { color: #a5cdb6 } }
+  </style>
+  <path d="M3 12h18m-7-7 7 7-7 7" fill="none" stroke="currentColor"
+    stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
